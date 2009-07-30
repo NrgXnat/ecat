@@ -1,0 +1,44 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                      http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.nrg</groupId>
+  <artifactId>ecat</artifactId>
+  <version>0.1-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>ECAT</name>
+  <description>
+Java support for ECAT medical imaging data format
+  </description>
+  <licenses>
+    <license>
+      <name>NRG</name>
+      <url></url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+  <organization>
+    <name>Washington University Neuroinformatics Research Group</name>
+    <url>http://nrg.wustl.edu</url>
+  </organization>
+  <developers>
+    <developer>
+      <id>karchie</id>
+      <name>Kevin A. Archie</name>
+      <email>karchie@npg.wustl.edu</email>
+      <organization>
+        Washington University Neuroinformatics Research Group
+      </organization>
+      <organizationUrl>http://nrg.wustl.edu</organizationUrl>
+      <roles>
+        <role>developer</role>
+      </roles>
+      <timezone>-6</timezone>
+    </developer>
+  </developers>
+  <modules>
+    <module>ecat-io</module>
+    <module>ecat-upload-applet</module>
+  </modules>
+</project>
