@@ -10,6 +10,7 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -25,7 +26,7 @@ import org.nrg.ecat.var.Variable;
  * @author Kevin A. Archie <karchie@npg.wustl.edu>
  *
  */
-public class MatrixData {	// TODO: implements Comparable
+public class MatrixData implements Comparable {
 	private final static int BLOCK_SIZE = 512;
 	private final Map values;
 	private final MainHeader mainHeader;
@@ -53,7 +54,26 @@ public class MatrixData {	// TODO: implements Comparable
 		this(in, Collections.EMPTY_MAP);
 	}
 	
+	/**
+	 * Implementation for Comparable<MatrixData>
+	 * @param o MatrixData to which this should be compared
+	 * @return @see {@link java.lang.Comparable#compareTo(Object)}
+	 */
+	public int compareTo(final MatrixData o) {
+		final Date d1 = (Date)getMainHeader().getValue(MainHeader.SCAN_START_TIME);
+		final Date d2 = (Date)o.getMainHeader().getValue(MainHeader.SCAN_START_TIME);
+		return d1.compareTo(d2);
+	}
+	
+	/*
+	 * (non-Javadoc)
+	 * @see java.lang.Comparable#compareTo(java.lang.Object)
+	 */
+	public int compareTo(final Object o) {
+		return compareTo((MatrixData)o);
+	}
 
+	
 	private static Map arrangeRequestedVars(final Collection requestedVars) {
 		final Map m = new HashMap();
 		for (final Iterator i = requestedVars.iterator(); i.hasNext(); ) {

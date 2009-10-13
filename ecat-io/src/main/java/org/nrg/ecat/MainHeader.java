@@ -26,11 +26,23 @@ import org.nrg.ecat.var.Variable;
  *
  */
 public final class MainHeader implements Header {
+	private static final String ECAT_MAGIC = "MATRIX7";
+	
 	private final SortedMap values;
 	
 	public MainHeader(final InputStream in) throws IOException {
 		final SortedMap m = new TreeMap();
-		for (final Iterator vi = allVariables.iterator(); vi.hasNext(); ) {
+		final Iterator vi = allVariables.iterator();
+		
+		// First variable is (or should be) ECAT magic
+		final Variable magicv = (Variable)vi.next();
+		assert MAGIC_NUMBER == magicv;
+		final String magic = (String)magicv.readValue(in);
+		if (!magic.startsWith(ECAT_MAGIC)) {
+			throw new IOException("Data not in ECAT format");
+		}
+		
+		while (vi.hasNext()) {
 			final Variable v = (Variable)vi.next();
 			m.put(v, v.readValue(in));
 		}
