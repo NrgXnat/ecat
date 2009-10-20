@@ -47,9 +47,10 @@ public final class IOUtils {
 	 * Copies all data from in to out
 	 * @param out destination OutputStream
 	 * @param in source InputStream
+	 * @param pl ProgressListener for monitoring the copy
 	 * @throws IOException
 	 */
-	public static void copy(final OutputStream out, final InputStream in)
+	public static void copy(final OutputStream out, final InputStream in, final ProgressListener pl)
 	throws IOException {
 		final byte[] buf = new byte[BUF_SIZE];
 		while (true) {
@@ -58,7 +59,19 @@ public final class IOUtils {
 				return;
 			} else {
 				out.write(buf, 0, nread);
+				if (null != pl) { pl.incrementProgress(nread); }
 			}
 		}
+	}
+	
+	/**
+	 * Copies all data from in to out
+	 * @param out destination OutputStream
+	 * @param in source InputStream
+	 * @throws IOException
+	 */
+	public static void copy(final OutputStream out, final InputStream in)
+	throws IOException {
+		copy(out, in, null);
 	}
 }
