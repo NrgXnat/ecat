@@ -39,6 +39,5 @@ Java support for ECAT medical imaging data format
   </developers>
   <modules>
     <module>ecat-io</module>
-    <module>ecat-upload-applet</module>
   </modules>
 </project>
