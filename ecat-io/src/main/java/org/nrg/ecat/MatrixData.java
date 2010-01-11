@@ -20,6 +20,7 @@ import java.util.TreeSet;
 
 
 import org.nrg.IOUtils;
+import org.nrg.ProgressListener;
 import org.nrg.ecat.var.Variable;
 
 /**
@@ -136,7 +137,7 @@ public class MatrixData implements Comparable {
 	
 	
 	public static void copyWithModifications(final OutputStream out, final InputStream in,
-			final Collection modifications)
+			final Collection modifications, final ProgressListener progress)
 			throws IOException {
 		final Map m = sortModifications(modifications);
 		
@@ -145,17 +146,17 @@ public class MatrixData implements Comparable {
 		
 		// TODO: directory list
 		// TODO: matrices
-		IOUtils.copy(out, in);
+		IOUtils.copy(out, in, progress);
 	}
 	
 	
 	public static void copyClearing(final OutputStream out, final InputStream in,
-			final Collection variables) throws IOException {
+			final Collection variables, final ProgressListener progress) throws IOException {
 		final Collection mods = new ArrayList(variables.size());
 		for (final Iterator i = variables.iterator(); i.hasNext(); ) {
 			mods.add(((Variable)i.next()).createClearModification());
 		}
-		copyWithModifications(out, in, mods);
+		copyWithModifications(out, in, mods, progress);
 	}
 	
 	

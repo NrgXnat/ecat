@@ -32,6 +32,10 @@ public class AbstractVariableTest extends TestCase {
 		public HeaderModification createClearModification() {
 			return createClearModification(4);
 		}
+		
+		public HeaderModification createValueModification(final Object value) {
+			throw new UnsupportedOperationException();	// TODO: implement
+		}
 	}
 	
 	/**

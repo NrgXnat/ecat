@@ -5,7 +5,9 @@ package org.nrg.ecat.var;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 
+import org.nrg.ecat.AbstractHeaderModification;
 import org.nrg.ecat.HeaderModification;
 import org.nrg.ecat.Header.Type;
 
@@ -55,5 +57,26 @@ public final class CharacterVariable extends AbstractVariable {
 	 */
 	public HeaderModification createClearModification() {
 		return createClearModification(size);
+	}
+	
+	
+	/*
+	 * (non-Javadoc)
+	 * @see org.nrg.ecat.var.Variable#createValueModification(java.lang.Object)
+	 */
+	public HeaderModification createValueModification(final Object value) {
+		final byte[] bytes = new byte[size];
+		if (null != value) {
+			final String v = value.toString();
+			System.arraycopy(v.getBytes(), 0, bytes, 0, Math.min(size, v.length()));
+		}
+		
+		return new AbstractHeaderModification(getHeaderType(), getOffset()) {
+			public int modify(OutputStream to, InputStream from) throws IOException {
+				readFull(from, size);
+				to.write(bytes);
+				return size;
+			}
+		};
 	}
 }

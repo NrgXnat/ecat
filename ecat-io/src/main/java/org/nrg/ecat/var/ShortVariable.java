@@ -48,4 +48,12 @@ public final class ShortVariable extends AbstractVariable {
 	public HeaderModification createClearModification() {
 		return createClearModification(2);
 	}
+	
+	/*
+	 * (non-Javadoc)
+	 * @see org.nrg.ecat.var.Variable#createValueModification(java.lang.Object)
+	 */
+	public HeaderModification createValueModification(final Object value) {
+		throw new UnsupportedOperationException();	// TODO: implement
+	}
 }

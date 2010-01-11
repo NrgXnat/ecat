@@ -19,4 +19,5 @@ public interface Variable extends Comparable {
 	String getName();
 	Object readValue(InputStream in) throws IOException;
 	HeaderModification createClearModification();
+	HeaderModification createValueModification(Object value);
 }

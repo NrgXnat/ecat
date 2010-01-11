@@ -58,4 +58,13 @@ public final class RealListVariable extends AbstractVariable {
 	public HeaderModification createClearModification() {
 		return createClearModification(4*length);
 	}
+	
+	
+	/*
+	 * (non-Javadoc)
+	 * @see org.nrg.ecat.var.Variable#createValueModification(java.lang.Object)
+	 */
+	public HeaderModification createValueModification(final Object value) {
+		throw new UnsupportedOperationException();	// TODO: implement
+	}
 }

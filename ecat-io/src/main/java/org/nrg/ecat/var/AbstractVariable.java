@@ -125,5 +125,4 @@ public abstract class AbstractVariable implements Variable {
 			}
 		};
 	}
-
 }
