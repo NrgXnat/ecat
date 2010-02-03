@@ -100,10 +100,11 @@ public class MatrixData implements Comparable {
 		for (final Iterator i = modifications.iterator(); i.hasNext(); i.remove()) {
 			final HeaderModification mod = (HeaderModification)i.next();
 			final int offset = mod.getOffset();
+			assert offset >= hpos;
 			if (offset > hpos) {
 				IOUtils.copy(out, in, offset - hpos);
+				hpos = offset;
 			}
-			assert offset == hpos;
 			hpos += mod.modify(out, in);
 		}
 		
