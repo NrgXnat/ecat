@@ -75,10 +75,14 @@ public final class ScriptApplicator {
 	}
 
 	public Map getVariables() {
-		return astParser.getVariables();
+		return null == astParser ? Collections.EMPTY_MAP : astParser.getVariables();
 	}
 
 	public List getSortedVariables(final Collection excluding) {
+		if (null == astParser) {
+			return Collections.EMPTY_LIST;
+		}
+		
 		final Map graph = new LinkedHashMap();
 		for (final Iterator i = astParser.getVariables().values().iterator(); i.hasNext(); ) {
 			final Variable v = (Variable)i.next();
@@ -105,6 +109,6 @@ public final class ScriptApplicator {
 	}
 
 	public List getSortedVariables() {
-		return this.getSortedVariables(Collections.EMPTY_LIST);
+		return getSortedVariables(Collections.EMPTY_LIST);
 	}
 }
