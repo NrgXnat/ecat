@@ -19,18 +19,20 @@ import org.antlr.runtime.CommonTokenStream;
 import org.antlr.runtime.RecognitionException;
 import org.antlr.runtime.tree.CommonTree;
 import org.antlr.runtime.tree.CommonTreeNodeStream;
-import org.apache.log4j.Logger;
+
 import org.nrg.ecat.edit.fn.Format;
 import org.nrg.ecat.edit.fn.Lowercase;
 import org.nrg.ecat.edit.fn.Substring;
 import org.nrg.util.GraphUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
- * @author Kevin A. Archie <karchie@npg.wustl.edu>
+ * @author Kevin A. Archie <karchie@wustl.edu>
  *
  */
 public final class ScriptApplicator {
-	private final Logger logger = Logger.getLogger(ScriptApplicator.class);
+	private final Logger logger = LoggerFactory.getLogger(ScriptApplicator.class);
 	private final EditECATASTParser astParser;
 
 	public ScriptApplicator(final InputStream script, final Map functions)
@@ -102,7 +104,6 @@ public final class ScriptApplicator {
 		}
 		return GraphUtils.topologicalSort(graph);
 	}
-
 
 	public List getSortedVariables(final String[] excluding) {
 		return getSortedVariables(Arrays.asList(excluding));

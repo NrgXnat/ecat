@@ -3,16 +3,16 @@
  */
 package org.nrg.ecat.edit;
 
-import org.apache.log4j.Logger;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 /**
- * @author Kevin A. Archie <karchie@npg.wustl.edu>
+ * @author Kevin A. Archie <karchie@wustl.edu>
  *
  */
 public class ScriptReferencedVariable implements Variable {
-	private final Logger logger = Logger.getLogger(ScriptReferencedVariable.class);
+	private final Logger logger = LoggerFactory.getLogger(ScriptReferencedVariable.class);
 	private final String name;
 	private Object value = null;
 	private Value initValue = null;
