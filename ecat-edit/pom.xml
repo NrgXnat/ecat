@@ -4,12 +4,12 @@
   <groupId>org.nrg</groupId>
   <artifactId>ecat-edit</artifactId>
   <packaging>jar</packaging>
-  <version>0.1-SNAPSHOT</version>
+  <version>0.1.0</version>
   <name>ecat-edit</name>
   <parent>
     <groupId>org.nrg</groupId>
     <artifactId>ecat</artifactId>
-    <version>0.1-SNAPSHOT</version>
+    <version>0.1.0</version>
   </parent>
   <build>
     <plugins>
@@ -45,7 +45,7 @@
     <dependency>
       <groupId>org.nrg</groupId>
       <artifactId>ecat-io</artifactId>
-      <version>0.1-SNAPSHOT</version>
+      <version>0.1.0</version>
     </dependency>
     <dependency>
       <groupId>org.slf4j</groupId>
