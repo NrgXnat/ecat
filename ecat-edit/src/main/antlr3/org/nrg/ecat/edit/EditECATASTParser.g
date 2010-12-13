@@ -150,6 +150,9 @@ description
 	|	^(HIDDEN id=ID) {
 			getVariable(id).setIsHidden(true);
 		}
+	|	^(EXPORT id=ID field=STRING) {
+			getVariable(id).setExportField(extractString(field));
+		}
 	;
 	
 echo

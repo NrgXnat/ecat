@@ -18,6 +18,7 @@ ECHO	:	'echo';
 NEW	:	'new';
 DESCRIBE:	'describe';
 HIDDEN	:	'hidden';
+EXPORT  :	'export';
 
 ID  :	('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')*
     ;
