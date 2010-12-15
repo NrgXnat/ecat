@@ -4,7 +4,7 @@
   <groupId>org.nrg</groupId>
   <artifactId>ecat-edit</artifactId>
   <packaging>jar</packaging>
-  <version>0.1.1</version>
+  <version>0.1.2</version>
   <name>ecat-edit</name>
   <parent>
     <groupId>org.nrg</groupId>
@@ -52,7 +52,7 @@
       <artifactId>slf4j-api</artifactId>
       <version>[1.5.11,)</version>
     </dependency>
-        <dependency>
+    <dependency>
         <groupId>org.slf4j</groupId>
         <artifactId>slf4j-simple</artifactId>
         <version>[1.5.11,)</version>

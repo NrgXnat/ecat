@@ -169,7 +169,7 @@ echo
 
 term returns [Value v]
 	:	STRING	{ $v = new ConstantValue(extractString($STRING)); }
-	|	NUMBER	{ $v = new ConstantValue(Integer.valueOf($NUMBER.getText())); }
+	|	NUMBER	{ $v = new IntegerValue($NUMBER.getText()); }
 	|	ID		{ $v = new VariableValue(getVariable($ID)); }
 	|	^(FUNCTION ID termlist)	{
 	   		try {
