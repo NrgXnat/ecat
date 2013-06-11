@@ -4,18 +4,19 @@
   <groupId>org.nrg</groupId>
   <artifactId>ecat-edit</artifactId>
   <packaging>jar</packaging>
-  <version>0.1.2</version>
+  <version>0.2.0</version>
   <name>ecat-edit</name>
   <parent>
     <groupId>org.nrg</groupId>
     <artifactId>ecat</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
   </parent>
   <build>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
 	<artifactId>maven-compiler-plugin</artifactId>
+	<version>2.3.2</version>
 	<configuration>
 	  <source>1.4</source>
 	  <target>1.4</target>
@@ -46,6 +47,11 @@
       <groupId>org.nrg</groupId>
       <artifactId>ecat-io</artifactId>
       <version>0.1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.nrg</groupId>
+      <artifactId>nrgutil</artifactId>
+      <version>1.1.0</version>
     </dependency>
     <dependency>
       <groupId>org.slf4j</groupId>
