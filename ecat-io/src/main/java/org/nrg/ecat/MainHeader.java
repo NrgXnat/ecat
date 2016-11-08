@@ -1,5 +1,10 @@
-/**
- * Copyright 2009 Washington University
+/*
+ * ecat-io: org.nrg.ecat.MainHeader
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2016, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
  */
 package org.nrg.ecat;
 
@@ -22,7 +27,7 @@ import org.nrg.ecat.var.ShortVariable;
 import org.nrg.ecat.var.Variable;
 
 /**
- * @author Kevin A. Archie <karchie@npg.wustl.edu>
+ * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  *
  */
 public final class MainHeader implements Header {

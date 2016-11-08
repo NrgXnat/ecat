@@ -1,5 +1,10 @@
-/**
- * Copyright 2009 Washington University
+/*
+ * ecat-io: org.nrg.IOUtils
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2016, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
  */
 package org.nrg;
 
@@ -9,7 +14,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 /**
- * @author Kevin A. Archie <karchie@npg.wustl.edu>
+ * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  *
  */
 public final class IOUtils {

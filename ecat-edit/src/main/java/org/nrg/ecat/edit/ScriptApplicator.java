@@ -1,5 +1,10 @@
-/**
- * Copyright (c) 2010 Washington University
+/*
+ * ecat-edit: org.nrg.ecat.edit.ScriptApplicator
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2016, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
  */
 package org.nrg.ecat.edit;
 
@@ -25,16 +30,16 @@ import org.nrg.ecat.edit.fn.Lowercase;
 import org.nrg.ecat.edit.fn.Match;
 import org.nrg.ecat.edit.fn.Replace;
 import org.nrg.ecat.edit.fn.Substring;
-import org.nrg.util.GraphUtils;
+import org.nrg.framework.utilities.GraphUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * @author Kevin A. Archie <karchie@wustl.edu>
+ * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  *
  */
 public final class ScriptApplicator {
-    private final Logger logger = LoggerFactory.getLogger(ScriptApplicator.class);
+    private static final Logger logger = LoggerFactory.getLogger(ScriptApplicator.class);
     private final EditECATASTParser astParser;
 
     public ScriptApplicator(final InputStream script, final Map functions)

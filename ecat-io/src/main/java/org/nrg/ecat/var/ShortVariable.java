@@ -1,5 +1,10 @@
-/**
- * Copyright 2009 Washington University
+/*
+ * ecat-io: org.nrg.ecat.var.ShortVariable
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2016, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
  */
 package org.nrg.ecat.var;
 
@@ -10,7 +15,7 @@ import org.nrg.ecat.HeaderModification;
 import org.nrg.ecat.Header.Type;
 
 /**
- * @author Kevin A. Archie <karchie@npg.wustl.edu>
+ * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  *
  */
 public final class ShortVariable extends AbstractVariable {
