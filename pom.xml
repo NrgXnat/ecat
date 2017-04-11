@@ -16,12 +16,12 @@
     <parent>
         <groupId>org.nrg</groupId>
         <artifactId>parent</artifactId>
-        <version>1.7.2</version>
+        <version>1.7.3-SNAPSHOT</version>
         <relativePath/>
     </parent>
 
     <artifactId>ecat</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <name>ECAT Libraries</name>
@@ -91,5 +91,18 @@
             </snapshots>
         </repository>
     </repositories>
+
+    <distributionManagement>
+        <repository>
+            <id>XNAT Artifactory</id>
+            <name>XNAT Maven Release Library</name>
+            <url>https://nrgxnat.jfrog.io/nrgxnat/libs-release-local</url>
+        </repository>
+        <snapshotRepository>
+            <id>XNAT Artifactory</id>
+            <name>XNAT Maven Snapshot Library</name>
+            <url>https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot-local</url>
+        </snapshotRepository>
+    </distributionManagement>
 
 </project>
