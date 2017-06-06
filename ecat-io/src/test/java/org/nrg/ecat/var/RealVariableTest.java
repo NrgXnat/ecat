@@ -26,7 +26,7 @@ public class RealVariableTest extends TestCase {
 	 * Test method for {@link org.nrg.ecat.var.RealVariable#RealVariable(org.nrg.ecat.Header.Type, java.lang.String, long)}.
 	 */
 	public void testRealVariable() {
-		final Variable rv = new RealVariable(Header.MAIN, "TEST_VAR", 32);
+		final EcatVariable rv = new RealVariable(Header.MAIN, "TEST_VAR", 32);
 		assertEquals(Header.MAIN, rv.getHeaderType());
 		assertEquals("TEST_VAR", rv.getName());
 		assertTrue(32 == rv.getOffset());
@@ -55,8 +55,8 @@ public class RealVariableTest extends TestCase {
 				Float.floatToRawIntBits(0.0f),
 		});
 
-		final Variable rv = new RealVariable(Header.MAIN, "TEST_VAR", 32);
-		final InputStream in = new ByteArrayInputStream(bytes);
+		final EcatVariable rv = new RealVariable(Header.MAIN, "TEST_VAR", 32);
+		final InputStream  in = new ByteArrayInputStream(bytes);
 		try {
 			assertEquals(new Float(2.1), rv.readValue(in));
 			assertEquals(new Float(-13.4), rv.readValue(in));
@@ -75,7 +75,7 @@ public class RealVariableTest extends TestCase {
 	 * Test method for {@link org.nrg.ecat.var.RealVariable#toString()}.
 	 */
 	public void testToString() {
-		final Variable v = new RealVariable(Header.MAIN, "V", 0);
+		final EcatVariable v = new RealVariable(Header.MAIN, "V", 0);
 		assertEquals("0 V Real*4", v.toString());
 	}
 }

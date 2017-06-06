@@ -45,7 +45,7 @@ public final class CharacterVariable extends AbstractVariable {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.nrg.ecat.var.Variable#readValue(java.io.InputStream)
+	 * @see org.nrg.ecat.var.EcatVariable#readValue(java.io.InputStream)
 	 */
 	public Object readValue(final InputStream in) throws IOException {
 		final byte[] bytes = readFull(in, size);
@@ -58,7 +58,7 @@ public final class CharacterVariable extends AbstractVariable {
 	
 	/*
 	 * (non-Javadoc)
-	 * @see org.nrg.ecat.var.Variable#createClearModification()
+	 * @see org.nrg.ecat.var.EcatVariable#createClearModification()
 	 */
 	public HeaderModification createClearModification() {
 		return createClearModification(size);
@@ -67,7 +67,7 @@ public final class CharacterVariable extends AbstractVariable {
 	
 	/*
 	 * (non-Javadoc)
-	 * @see org.nrg.ecat.var.Variable#createValueModification(java.lang.Object)
+	 * @see org.nrg.ecat.var.EcatVariable#createValueModification(java.lang.Object)
 	 */
 	public HeaderModification createValueModification(final Object value) {
 		final byte[] bytes = new byte[size];

@@ -39,7 +39,7 @@ public final class RealVariable extends AbstractVariable {
 	}
 
 	/* (non-Javadoc)
-	 * @see org.nrg.ecat.var.Variable#readValue(java.io.InputStream)
+	 * @see org.nrg.ecat.var.EcatVariable#readValue(java.io.InputStream)
 	 */
 	public Object readValue(final InputStream in) throws IOException {
 		return new Float(Float.intBitsToFloat(read4ByteInt(in)));
@@ -47,7 +47,7 @@ public final class RealVariable extends AbstractVariable {
 	
 	/*
 	 * (non-Javadoc)
-	 * @see org.nrg.ecat.var.Variable#createClearModification()
+	 * @see org.nrg.ecat.var.EcatVariable#createClearModification()
 	 */
 	public HeaderModification createClearModification() {
 		return createClearModification(4);
@@ -56,7 +56,7 @@ public final class RealVariable extends AbstractVariable {
 	
 	/*
 	 * (non-Javadoc)
-	 * @see org.nrg.ecat.var.Variable#createValueModification(java.lang.Object)
+	 * @see org.nrg.ecat.var.EcatVariable#createValueModification(java.lang.Object)
 	 */
 	public HeaderModification createValueModification(final Object value) {
 		throw new UnsupportedOperationException();	// TODO: implement

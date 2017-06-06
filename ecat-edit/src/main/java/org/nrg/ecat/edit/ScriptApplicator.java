@@ -8,42 +8,32 @@
  */
 package org.nrg.ecat.edit;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
 import org.antlr.runtime.ANTLRInputStream;
 import org.antlr.runtime.CommonTokenStream;
 import org.antlr.runtime.RecognitionException;
 import org.antlr.runtime.tree.CommonTree;
 import org.antlr.runtime.tree.CommonTreeNodeStream;
-
-import org.nrg.ecat.edit.fn.Format;
-import org.nrg.ecat.edit.fn.Lowercase;
-import org.nrg.ecat.edit.fn.Match;
-import org.nrg.ecat.edit.fn.Replace;
-import org.nrg.ecat.edit.fn.Substring;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.scripts.ScriptFunction;
+import org.nrg.dicom.mizer.values.Value;
+import org.nrg.dicom.mizer.variables.Variable;
+import org.nrg.ecat.edit.fn.*;
 import org.nrg.framework.utilities.GraphUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.*;
+
 /**
  * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
- *
  */
 public final class ScriptApplicator {
     private static final Logger logger = LoggerFactory.getLogger(ScriptApplicator.class);
     private final EditECATASTParser astParser;
 
-    public ScriptApplicator(final InputStream script, final Map functions)
-    throws IOException,ScriptEvaluationException {
+    public ScriptApplicator(final InputStream script, final Map<String, ? extends ScriptFunction> functions) throws IOException, ScriptEvaluationException {
         if (null == script) {
             astParser = null;
         } else {
@@ -55,7 +45,7 @@ public final class ScriptApplicator {
                 logger.trace("parsing ECAT edit script to AST");
                 final EditECATParser.script_return sr = parser.script();
 
-                final CommonTree ast = (CommonTree)sr.getTree();
+                final CommonTree ast = (CommonTree) sr.getTree();
                 if (null == ast) {
                     logger.trace("unparseable");
                     astParser = null;
@@ -66,10 +56,10 @@ public final class ScriptApplicator {
                     astParser.setFunction(Lowercase.name, new Lowercase());
                     astParser.setFunction(Replace.name, new Replace());
                     astParser.setFunction(Match.name, new Match());
-                    for (final Iterator mei = functions.entrySet().iterator(); mei.hasNext(); ) {
-                        final Map.Entry me = (Map.Entry)mei.next();
-                        logger.trace("adding function {}", me);
-                        astParser.setFunction((String)me.getKey(), (ScriptFunction)me.getValue());
+                    for (final String functionName : functions.keySet()) {
+                        final ScriptFunction function = functions.get(functionName);
+                        logger.trace("adding function {}", functionName);
+                        astParser.setFunction(functionName, function);
                     }
                     logger.trace("parsing ECAT edit AST");
                     astParser.script();
@@ -90,31 +80,30 @@ public final class ScriptApplicator {
         return null == astParser ? Collections.EMPTY_MAP : astParser.getVariables();
     }
 
-    public List getSortedVariables(final Collection excluding) {
+    public List<Variable> getSortedVariables(final Collection excluding) {
         if (null == astParser) {
-            return Collections.EMPTY_LIST;
+            return EMPTY_VARIABLES;
         }
 
-        final Map graph = new LinkedHashMap();
-        for (final Iterator i = astParser.getVariables().values().iterator(); i.hasNext(); ) {
-            final Variable v = (Variable)i.next();
-            if (!excluding.contains(v)) {
-                final Value iv = v.getInitialValue();
-                final Collection dependencies = new ArrayList();
-                if (null != iv) {
-                    for (final Iterator di = iv.getVariables().iterator(); di.hasNext(); ) {
-                        final Variable dv = (Variable)di.next();
-                        if (!excluding.contains(dv.getName())) {
-                            dependencies.add(dv);
+        final Map<Variable, Collection<Variable>> graph = new LinkedHashMap<>();
+        for (final Variable variable : astParser.getVariables().values()) {
+            if (!excluding.contains(variable)) {
+                final Value          initialValue = variable.getInitialValue();
+                final List<Variable> dependencies = new ArrayList<>();
+                if (null != initialValue) {
+                    for (final Variable initialVariable : initialValue.getVariables()) {
+                        if (!excluding.contains(initialVariable.getName())) {
+                            dependencies.add(initialVariable);
                         }
                     }
                 }
-                graph.put(v, dependencies);
+                graph.put(variable, dependencies);
             }
         }
         return GraphUtils.topologicalSort(graph);
     }
 
+    @SuppressWarnings("unused")
     public List getSortedVariables(final String[] excluding) {
         return getSortedVariables(Arrays.asList(excluding));
     }
@@ -122,4 +111,6 @@ public final class ScriptApplicator {
     public List getSortedVariables() {
         return getSortedVariables(Collections.EMPTY_LIST);
     }
+
+    private static final List<Variable> EMPTY_VARIABLES = new ArrayList<>(Value.EMPTY_VARIABLES);
 }

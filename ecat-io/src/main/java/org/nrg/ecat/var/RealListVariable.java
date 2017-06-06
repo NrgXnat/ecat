@@ -21,8 +21,8 @@ import org.nrg.ecat.Header.Type;
  *
  */
 public final class RealListVariable extends AbstractVariable {
-	private final Variable realVar;
-	private final int length;
+	private final EcatVariable realVar;
+	private final int          length;
 	
 	/**
 	 * @param type
@@ -46,7 +46,7 @@ public final class RealListVariable extends AbstractVariable {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.nrg.ecat.var.Variable#readValue(java.io.InputStream)
+	 * @see org.nrg.ecat.var.EcatVariable#readValue(java.io.InputStream)
 	 */
 	public Object readValue(final InputStream in) throws IOException {
 		final List list = new ArrayList(length);
@@ -58,7 +58,7 @@ public final class RealListVariable extends AbstractVariable {
 	
 	/*
 	 * (non-Javadoc)
-	 * @see org.nrg.ecat.var.Variable#createClearModification()
+	 * @see org.nrg.ecat.var.EcatVariable#createClearModification()
 	 */
 	public HeaderModification createClearModification() {
 		return createClearModification(4*length);
@@ -67,7 +67,7 @@ public final class RealListVariable extends AbstractVariable {
 	
 	/*
 	 * (non-Javadoc)
-	 * @see org.nrg.ecat.var.Variable#createValueModification(java.lang.Object)
+	 * @see org.nrg.ecat.var.EcatVariable#createValueModification(java.lang.Object)
 	 */
 	public HeaderModification createValueModification(final Object value) {
 		throw new UnsupportedOperationException();	// TODO: implement

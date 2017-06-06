@@ -28,7 +28,7 @@ public class DateTimeVariableTest extends TestCase {
 	 * Test method for {@link org.nrg.ecat.var.DateTimeVariable#DateTimeVariable(org.nrg.ecat.Header.Type, java.lang.String, long)}.
 	 */
 	public void testDateTimeVariable() {
-		final Variable dtv = new DateTimeVariable(Header.MAIN, "TEST_VAR", 32);
+		final EcatVariable dtv = new DateTimeVariable(Header.MAIN, "TEST_VAR", 32);
 		assertEquals(Header.MAIN, dtv.getHeaderType());
 		assertEquals("TEST_VAR", dtv.getName());
 		assertTrue(32 == dtv.getOffset());
@@ -46,8 +46,8 @@ public class DateTimeVariableTest extends TestCase {
 			(byte)((lnow & 0x0000ff00) >> 8),
 			(byte)(lnow & 0x000000ff),
 		};
-		final Variable dtv = new DateTimeVariable(Header.MAIN, "TEST_VAR", 16);
-		final InputStream in = new ByteArrayInputStream(bytes);
+		final EcatVariable dtv = new DateTimeVariable(Header.MAIN, "TEST_VAR", 16);
+		final InputStream  in  = new ByteArrayInputStream(bytes);
 		try {
 			// Can't do simple data conversion, because the ECAT representation
 			// truncates out millseconds.
@@ -66,7 +66,7 @@ public class DateTimeVariableTest extends TestCase {
 	 * Test method for {@link org.nrg.ecat.var.DateTimeVariable#toString()}.
 	 */
 	public void testToString() {
-		final Variable dtv = new DateTimeVariable(Header.MAIN, "V", 24);
+		final EcatVariable dtv = new DateTimeVariable(Header.MAIN, "V", 24);
 		assertEquals("24 V Integer*4", dtv.toString());
 	}
 }

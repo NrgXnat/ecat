@@ -26,7 +26,7 @@ import java.util.TreeSet;
 
 import org.nrg.IOUtils;
 import org.nrg.ProgressListener;
-import org.nrg.ecat.var.Variable;
+import org.nrg.ecat.var.EcatVariable;
 
 /**
  * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
@@ -45,7 +45,7 @@ public class MatrixData implements Comparable {
 		// First, extract the requested main header variables
 		if (requestedVars.containsKey(Header.MAIN)) {
 			for (final Iterator i = ((Collection)requestedVars.get(Header.MAIN)).iterator(); i.hasNext(); ) {
-				final Variable v = (Variable)i.next();
+				final EcatVariable v = (EcatVariable)i.next();
 				values.put(v, mainHeader.getValue(v));
 			}
 		}
@@ -83,7 +83,7 @@ public class MatrixData implements Comparable {
 	private static Map arrangeRequestedVars(final Collection requestedVars) {
 		final Map m = new HashMap();
 		for (final Iterator i = requestedVars.iterator(); i.hasNext(); ) {
-			final Variable v = (Variable)i.next();
+			final EcatVariable v = (EcatVariable)i.next();
 			if (!m.containsKey(v)) {
 				m.put(v, new TreeSet());
 			}
@@ -160,7 +160,7 @@ public class MatrixData implements Comparable {
 			final Collection variables, final ProgressListener progress) throws IOException {
 		final Collection mods = new ArrayList(variables.size());
 		for (final Iterator i = variables.iterator(); i.hasNext(); ) {
-			mods.add(((Variable)i.next()).createClearModification());
+			mods.add(((EcatVariable)i.next()).createClearModification());
 		}
 		copyWithModifications(out, in, mods, progress);
 	}

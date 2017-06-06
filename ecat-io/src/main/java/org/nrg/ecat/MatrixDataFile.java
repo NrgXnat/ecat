@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Date;
 
-import org.nrg.ecat.var.Variable;
+import org.nrg.ecat.var.EcatVariable;
 
 /**
  * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
@@ -57,7 +57,7 @@ public final class MatrixDataFile implements Comparable {
 		return compareTo((MatrixDataFile)o);
 	}
 	
-	private Object getMainHeader(final Variable v) {
+	private Object getMainHeader(final EcatVariable v) {
 		return data.getMainHeader().getValue(v);
 	}
 	

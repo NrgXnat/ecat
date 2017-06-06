@@ -11,6 +11,7 @@ package org.nrg.ecat.var;
 import java.io.IOException;
 import java.io.InputStream;
 
+import org.nrg.dicom.mizer.variables.Variable;
 import org.nrg.ecat.Header;
 import org.nrg.ecat.HeaderModification;
 
@@ -18,7 +19,7 @@ import org.nrg.ecat.HeaderModification;
  * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  *
  */
-public interface Variable extends Comparable {
+public interface EcatVariable extends Variable, Comparable {
 	Header.Type getHeaderType();
 	int getOffset();
 	String getName();

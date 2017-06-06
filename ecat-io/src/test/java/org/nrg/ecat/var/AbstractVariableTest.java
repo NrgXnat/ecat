@@ -47,7 +47,7 @@ public class AbstractVariableTest extends TestCase {
 	 * Test method for {@link org.nrg.ecat.var.AbstractVariable#AbstractVariable(org.nrg.ecat.Header.Type, java.lang.String, long)}.
 	 */
 	public void testAbstractVariable() {
-		final Variable v = new ConcreteVariable(Header.MAIN, "TEST_VAR", 16);
+		final EcatVariable v = new ConcreteVariable(Header.MAIN, "TEST_VAR", 16);
 		assertEquals(Header.MAIN, v.getHeaderType());
 		assertEquals("TEST_VAR", v.getName());
 		assertTrue(16 == v.getOffset());
@@ -57,7 +57,7 @@ public class AbstractVariableTest extends TestCase {
 	 * Test method for {@link org.nrg.ecat.var.AbstractVariable#getHeaderType()}.
 	 */
 	public void testGetHeaderType() {
-		final Variable v = new ConcreteVariable(Header.MAIN, "TEST_VAR", 16);
+		final EcatVariable v = new ConcreteVariable(Header.MAIN, "TEST_VAR", 16);
 		assertEquals(Header.MAIN, v.getHeaderType());
 	}
 
@@ -65,7 +65,7 @@ public class AbstractVariableTest extends TestCase {
 	 * Test method for {@link org.nrg.ecat.var.AbstractVariable#getName()}.
 	 */
 	public void testGetName() {
-		final Variable v = new ConcreteVariable(Header.MAIN, "TEST_VAR", 16);
+		final EcatVariable v = new ConcreteVariable(Header.MAIN, "TEST_VAR", 16);
 		assertEquals("TEST_VAR", v.getName());
 	}
 
@@ -73,7 +73,7 @@ public class AbstractVariableTest extends TestCase {
 	 * Test method for {@link org.nrg.ecat.var.AbstractVariable#getOffset()}.
 	 */
 	public void testGetOffset() {
-		final Variable v = new ConcreteVariable(Header.MAIN, "TEST_VAR", 16);
+		final EcatVariable v = new ConcreteVariable(Header.MAIN, "TEST_VAR", 16);
 		assertTrue(16 == v.getOffset());
 	}
 
@@ -85,9 +85,9 @@ public class AbstractVariableTest extends TestCase {
 		final Integer LT = new Integer(-1);
 		final Integer GT = new Integer(1);
 
-		final Variable v1 = new ConcreteVariable(Header.MAIN, "V1", 8);
-		final Variable v1a = new ConcreteVariable(Header.MAIN, "V1a", 8);
-		final Variable v2 = new ConcreteVariable(Header.MAIN, "V2", 12);
+		final EcatVariable v1  = new ConcreteVariable(Header.MAIN, "V1", 8);
+		final EcatVariable v1a = new ConcreteVariable(Header.MAIN, "V1a", 8);
+		final EcatVariable v2  = new ConcreteVariable(Header.MAIN, "V2", 12);
 		assertEquals(EQ, new Integer(v1.compareTo(v1a)));
 		assertEquals(EQ, new Integer(v1a.compareTo(v1)));
 		assertEquals(LT, new Integer(v1.compareTo(v2)));
@@ -98,7 +98,7 @@ public class AbstractVariableTest extends TestCase {
 	 * Test method for {@link org.nrg.ecat.var.AbstractVariable#createClearModification(int)}.
 	 */
 	public void testCreateClearModification() throws IOException {
-		final Variable v = new ConcreteVariable(Header.MAIN, "V", 2);
+		final EcatVariable       v  = new ConcreteVariable(Header.MAIN, "V", 2);
 		final HeaderModification hm = v.createClearModification();
 		assertEquals(Header.MAIN, hm.getHeaderType());
 		assertTrue(2 == hm.getOffset());
@@ -140,7 +140,7 @@ public class AbstractVariableTest extends TestCase {
 	 * Test method for {@link org.nrg.ecat.var.AbstractVariable#toString()}.
 	 */
 	public void testToString() {
-		final Variable v1 = new ConcreteVariable(Header.MAIN, "V", 0);
+		final EcatVariable v1 = new ConcreteVariable(Header.MAIN, "V", 0);
 		assertEquals("0 V", v1.toString());
 	}
 }

@@ -11,7 +11,7 @@ package org.nrg.ecat;
 import java.util.Collection;
 import java.util.SortedMap;
 
-import org.nrg.ecat.var.Variable;
+import org.nrg.ecat.var.EcatVariable;
 
 /**
  * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
@@ -19,7 +19,7 @@ import org.nrg.ecat.var.Variable;
  */
 public interface Header {
 	Type getType();
-	Object getValue(Variable variable);
+	Object getValue(EcatVariable variable);
 	SortedMap getVariableValues();
 	Collection getVariables();
 	

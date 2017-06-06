@@ -26,6 +26,16 @@
             <artifactId>ecat-io</artifactId>
         </dependency>
         <dependency>
+            <groupId>org.nrg.dicom</groupId>
+            <artifactId>mizer</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
             <groupId>org.nrg</groupId>
             <artifactId>framework</artifactId>
             <exclusions>
@@ -34,6 +44,10 @@
                     <artifactId>*</artifactId>
                 </exclusion>
             </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
         </dependency>
         <dependency>
             <groupId>org.antlr</groupId>
@@ -58,7 +72,6 @@
     <build>
         <plugins>
             <plugin>
-                <!-- TODO: This should be migrated to use antlr4 -->
                 <groupId>org.antlr</groupId>
                 <artifactId>antlr3-maven-plugin</artifactId>
                 <version>3.5.2</version>

@@ -8,17 +8,28 @@ options {
 @header {
 	package org.nrg.ecat.edit;
 	
-	import java.io.IOException;
-	import java.util.Collections;
-	import java.util.Map;
-	import java.util.HashMap;
-	import java.util.TreeMap;
+    import java.util.ArrayList;
+    import java.util.Collections;
+    import java.util.List;
+    import java.util.Map;
+    import java.util.HashMap;
+    import java.util.TreeMap;
+
+	import org.nrg.dicom.mizer.exceptions.MultipleInitializationException;
+	import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+	import org.nrg.dicom.mizer.scripts.ScriptFunction;
+	import org.nrg.dicom.mizer.values.ConstantValue;
+	import org.nrg.dicom.mizer.values.IntegerValue;
+	import org.nrg.dicom.mizer.values.Value;
+	import org.nrg.dicom.mizer.values.VariableValue;
+	import org.nrg.dicom.mizer.variables.BasicVariable;
+	import org.nrg.dicom.mizer.variables.Variable;
 }
 
 @members {
-	private final Map variables = new TreeMap();
-	private final Map functions = new HashMap();
-	
+    private final Map<String, Variable> variables = new TreeMap<>();
+    private final Map<String, ScriptFunction> functions = new HashMap<>();
+
   /**
    * Adapted from JSON interpreter string extractor by Richard Clark
    **/
@@ -88,21 +99,21 @@ options {
 		return getVariable(token.getText());
 	}
 		
-	public Variable getVariable(final String label) {
-		final String canonical = label.toLowerCase();
-		if (variables.containsKey(canonical)) {
-			return (Variable)variables.get(canonical);
-		} else {
-			final Variable v = new ScriptReferencedVariable(label);
-			variables.put(canonical, v);
-			return v;
-		}
-	}
-	
-	public final Map getVariables() {
-		return Collections.unmodifiableMap(variables);
-	}
-	
+    public Variable getVariable(final String label) {
+        final String canonical = label.toLowerCase();
+        if (variables.containsKey(canonical)) {
+            return variables.get(canonical);
+        } else {
+            final Variable v = new BasicVariable(label);
+            variables.put(canonical, v);
+            return v;
+        }
+    }
+
+    public final Map<String, Variable> getVariables() {
+        return Collections.unmodifiableMap(variables);
+    }
+
 	public void setFunction(final String label, final ScriptFunction f) {
 		functions.put(label, f);
 	}
