@@ -16,12 +16,11 @@
     <parent>
         <groupId>org.nrg</groupId>
         <artifactId>parent</artifactId>
-        <version>1.7.3</version>
-        <relativePath/>
+        <version>1.7.4</version>
     </parent>
 
     <artifactId>ecat</artifactId>
-    <version>1.0.2</version>
+    <version>1.0.3</version>
     <packaging>pom</packaging>
 
     <name>ECAT Libraries</name>
