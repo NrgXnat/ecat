@@ -15,7 +15,7 @@
         <groupId>org.nrg</groupId>
         <artifactId>ecat</artifactId>
         <version>1.0.3-SNAPSHOT</version>
-        <relativePath/>
+        <relativePath>..</relativePath>
     </parent>
 
     <artifactId>ecat-edit</artifactId>
