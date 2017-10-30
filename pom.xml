@@ -33,6 +33,21 @@
         <module>ecat-edit</module>
     </modules>
 
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.nrg</groupId>
+                <artifactId>ecat-io</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.nrg</groupId>
+                <artifactId>ecat-edit</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+            
     <repositories>
         <repository>
             <id>jcenter</id>
