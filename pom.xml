@@ -20,7 +20,7 @@
     </parent>
 
     <artifactId>ecat</artifactId>
-    <version>1.0.4-SNAPSHOT</version>
+    <version>1.0.4</version>
     <packaging>pom</packaging>
 
     <name>ECAT Libraries</name>
