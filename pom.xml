@@ -13,11 +13,11 @@
     <parent>
         <groupId>org.nrg</groupId>
         <artifactId>parent</artifactId>
-        <version>1.7.7-ACTIVE-SNAPSHOT</version>
+        <version>1.8.0-ACTIVE-SNAPSHOT</version>
     </parent>
 
     <artifactId>ecat</artifactId>
-    <version>1.0.6-SNAPSHOT</version>
+    <version>1.0.6-ACTIVE-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <name>ECAT Libraries</name>
